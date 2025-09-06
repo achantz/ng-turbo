@@ -1,0 +1,122 @@
+<form [formGroup]="formGroup">
+  <fieldset>
+    <label>
+      Template
+      <textarea
+        name="template"
+        autocomplete="off"
+        [rows]="rows$ | async"
+        formControlName="template"></textarea>
+    </label>
+  </fieldset>
+</form>
+<form [formGroup]="userInputFormGroup">
+  <fieldset>
+    @for (slug of mappedSlugs; track slug.key) {
+      @switch (slug.type) {
+        @case ('text') {
+          @let isInvalid = userInputFormGroup.get(slug.key)?.untouched ?
+            undefined :
+            (userInputFormGroup.get(slug.key)?.invalid && userInputFormGroup.get(slug.key)?.touched);
+          <label>
+            {{ slug.label }}
+            <input
+              [type]="slug.type"
+              [value]="userInputFormGroup.get(slug.key)?.value"
+              [formControlName]="slug.key"
+              [attr.aria-invalid]="isInvalid"
+              [attr.aria-describedby]="isInvalid ? 'invalid-helper' : ''"
+            />
+            @if (isInvalid) {
+              <small id="invalid-helper">
+                Please provide a valid value!
+              </small>
+            }
+          </label>
+        }
+        @case ('date') {
+          @let isInvalid = userInputFormGroup.get(slug.key)?.untouched ?
+            undefined :
+            (userInputFormGroup.get(slug.key)?.invalid && userInputFormGroup.get(slug.key)?.touched);
+          <label>
+            {{ slug.label }}
+            <input
+              [type]="slug.type"
+              [value]="userInputFormGroup.get(slug.key)?.value"
+              [formControlName]="slug.key"
+              [attr.aria-invalid]="isInvalid"
+              [attr.aria-describedby]="isInvalid ? 'invalid-helper' : ''"
+            />
+            @if (isInvalid) {
+              <small id="invalid-helper">
+                Please provide a valid value!
+              </small>
+            }
+          </label>
+        }
+        @case ('textarea') {
+          @let isInvalid = userInputFormGroup.get(slug.key)?.untouched ?
+            undefined :
+            (userInputFormGroup.get(slug.key)?.invalid && userInputFormGroup.get(slug.key)?.touched);
+          <label>
+            {{ slug.label }}
+            <textarea
+              [value]="userInputFormGroup.get(slug.key)?.value"
+              [formControlName]="slug.key"
+              [attr.aria-invalid]="isInvalid"
+              [attr.aria-describedby]="isInvalid ? 'invalid-helper' : ''"
+            ></textarea>
+            @if (isInvalid) {
+              <small id="invalid-helper">
+                Please provide a valid value!
+              </small>
+            }
+          </label>
+        }
+        @case ('yesno') {
+          @let isInvalid = userInputFormGroup.get(slug.key)?.untouched ?
+            undefined :
+            (userInputFormGroup.get(slug.key)?.invalid && userInputFormGroup.get(slug.key)?.touched);
+          <label>
+            {{ slug.label }}
+            <select
+              [value]="userInputFormGroup.get(slug.key)?.value"
+              [formControlName]="slug.key"
+              [attr.aria-invalid]="isInvalid"
+              [attr.aria-describedby]="isInvalid ? 'invalid-helper' : ''"
+            >
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+            @if (isInvalid) {
+              <small id="invalid-helper">
+                Please provide a valid value!
+              </small>
+            }
+          </label>
+        }
+        <!--        @case ('yesno') {-->
+          <!--          <fieldset>-->
+          <!--            <legend>{{ slug.label }}</legend>-->
+          <!--            <input type="radio" id="yes" name="Yes"-->
+          <!--                   [value]="userInputFormGroup.get(slug.key)?.value"/>-->
+          <!--            <label for="yes">Yes</label>-->
+          <!--            <input type="radio" id="no" name="No"-->
+          <!--                   [value]="userInputFormGroup.get(slug.key)?.value"/>-->
+          <!--            <label for="No">No</label>-->
+          <!--          </fieldset>-->
+          <!--        }-->
+      }
+    } @empty {
+      <p>No slugs found in template.</p>
+    }
+  </fieldset>
+</form>
+<div style="display: flex; justify-content: space-between; gap: 1rem">
+  <input type="button" value="Parse" (click)="handleParse()"/>
+  <input type="submit" value="Submit" [disabled]="userInputFormGroup.invalid"
+         (click)="$event.preventDefault(); handleSubmit()"/>
+  <input type="reset" value="Reset" (click)="handleReset()"/>
+</div>
+
+<pre><code>{{ userInputFormGroup.value | json }}</code></pre>
