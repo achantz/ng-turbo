@@ -1,0 +1,36 @@
+<div class="flex flex-col flex-grow border border-orange-500 rounded-md overflow-hidden">
+  <div class="flex flex-col flex-grow overflow-y-auto p-4 gap-4 h-[900px]"
+       #container>
+    @for (response of responses(); track response.id) {
+      <div class="chat"
+           [class]="response.role === 'user' ? 'chat-end' : 'chat-start'">
+        <div class="chat-bubble whitespace-pre-wrap"
+             [class]="response.role === 'user' ? 'chat-bubble-neutral' : 'chat-bubble'"
+             [innerHTML]="response.content | newline"
+        >
+        </div>
+      </div>
+    } @empty {
+      <p>Ask a question...</p>
+    }
+    @if (loading()) {
+      <div class="chat chat-start">
+        <div class="chat-bubble">
+          <span class="loading loading-dots loading-xl"></span>
+        </div>
+      </div>
+    }
+  </div>
+  <div class="bg-orange-500 join p-4 basis-16">
+    <input type="text" class="input w-full join-item" id="prompt" name="prompt"
+           placeholder="Chat..."
+           [ngModel]="promptMessage()"
+           (ngModelChange)="promptMessage.set($event)"
+           (keydown.enter)="handleSendMessage()"
+           required
+           #prompt="ngModel"/>
+    <button class="btn btn-neutral join-item" [disabled]="prompt.invalid"
+            (click)="handleSendMessage()">Send
+    </button>
+  </div>
+</div>
