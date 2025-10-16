@@ -1,7 +1,19 @@
-<div class="card bg-base-100 w-96 shadow-sm">
-  <div class="card-body">
-    <h2 class="card-title">Card Title</h2>
-    <p>A card component has a figure, a body part, and inside body there are
-      title and actions parts</p>
+@let cardListData = cardList();
+<div class="w-64 bg-base-100/40 flex flex-col rounded-lg shadow-md">
+  <div class="flex justify-between p-2">
+    <div class="text-lg font-bold">
+      {{ cardListData.heading }}
+    </div>
+    <div class="badge badge-neutral badge-outline font-semibold">
+      {{ totalPoints() }}
+    </div>
+  </div>
+  <div cdkDropList [id]="cardListData.id" class="px-2 pb-2 flex flex-col gap-2"
+       (cdkDropListDropped)="drop($event)"
+       [cdkDropListData]="cardListData.cards"
+       [cdkDropListConnectedTo]="connectedTo()">
+    @for (card of cardListData.cards; track card.id) {
+      <app-card [cardData]="card" cdkDrag></app-card>
+    }
   </div>
 </div>

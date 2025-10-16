@@ -1,1 +1,7 @@
-<p>board works!</p>
+<div #container class="flex flex-row gap-4 overflow-y-auto h-auto"
+     (mousedown)="startDrag($event, false, container)">
+  @for (cardList of cardList(); track cardList.id) {
+    <app-card-list [cardList]="cardList" [connectedTo]="connectedTo()"/>
+  }
+</div>
+<!--<pre>{{ listWithIndex() | json }}</pre>-->
